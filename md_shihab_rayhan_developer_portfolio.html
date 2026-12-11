@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Shihab Rayhan — Software Engineering Student &amp; Backend Developer</title>
+  <meta name="description" content="Developer portfolio of Md Shihab Rayhan, Software Engineering student at Daffodil International University &amp; Aspiring Backend Developer specializing in Python, Django, DRF, and PostgreSQL." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            deepblack: '#050811',
+            darknavy: '#0A0F1E',
+            navycard: '#0F172A',
+            electric: {
+              cyan: '#00B4FF',
+              blue: '#0088FF',
+            },
+          },
+          boxShadow: {
+            'glow-blue': '0 0 24px rgba(0, 180, 255, 0.35)',
+            'glow-cyan': '0 0 30px rgba(0, 180, 255, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #050811;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .bg-tech-grid {
+      background-size: 42px 42px;
+      background-image:
+        linear-gradient(to right, rgba(0, 180, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 180, 255, 0.045) 1px, transparent 1px);
+    }
+
+    .ambient-glow-1 {
+      background: radial-gradient(circle at 18% 12%, rgba(0, 180, 255, 0.16) 0%, rgba(5, 8, 17, 0) 50%);
+    }
+
+    .ambient-glow-2 {
+      background: radial-gradient(circle at 82% 24%, rgba(0, 136, 255, 0.14) 0%, rgba(5, 8, 17, 0) 48%);
+    }
+
+    .glass-nav {
+      background: rgba(5, 8, 17, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 180, 255, 0.14);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(10, 15, 30, 0.94));
+      border: 1px solid rgba(0, 180, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 180, 255, 0.5);
+      box-shadow: 0 14px 34px -10px rgba(0, 180, 255, 0.28), 0 0 20px rgba(0, 180, 255, 0.12);
+    }
+
+    @keyframes spinGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .photo-ring-glow {
+      background: conic-gradient(from 0deg, #00B4FF, #0066FF, #0A0F1E, #00B4FF);
+      animation: spinGlow 7s linear infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00B4FF; }
+  </style>
+</head>
+<body class="font-sans antialiased bg-tech-grid selection:bg-electric-cyan/30 selection:text-white relative">
+
+  <!-- Ambient Background Glows -->
+  <div class="pointer-events-none fixed inset-0 ambient-glow-1 z-0"></div>
+  <div class="pointer-events-none fixed inset-0 ambient-glow-2 z-0"></div>
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="font-mono text-lg sm:text-xl font-bold tracking-wider text-white hover:text-electric-cyan transition-colors flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-electric-cyan shadow-glow-cyan"></span>
+          SHIHAB<span class="text-electric-cyan">.DEV</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-electric-cyan transition-colors">About</a>
+          <a href="#skills" class="hover:text-electric-cyan transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-electric-cyan transition-colors">Projects</a>
+          <a href="#contact" class="hover:text-electric-cyan transition-colors">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-darknavy border border-slate-800 transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-darknavy/95 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1.5">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-navycard font-medium">About</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-navycard font-medium">Skills</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-navycard font-medium">Projects</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-navycard font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Side: Intro, CTAs, and Interactive Python Terminal -->
+        <div class="lg:col-span-7 space-y-6 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-darknavy border border-electric-cyan/35 text-xs sm:text-sm font-medium text-electric-cyan">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-electric-cyan opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-electric-cyan"></span>
+            </span>
+            Open to Backend Internships &amp; Software Roles
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Md Shihab <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-cyan to-blue-500">Rayhan</span>
+            </h1>
+            <p class="font-mono text-sm sm:text-base text-electric-cyan font-medium">
+              Software Engineering Student &amp; Aspiring Backend Developer
+            </p>
+          </div>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Passionate about building scalable RESTful APIs, managing relational PostgreSQL databases, and developing reliable web applications with <span class="text-white font-semibold">Python</span> &amp; <span class="text-white font-semibold">Django</span>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-electric-cyan hover:bg-sky-400 text-deepblack font-bold shadow-glow-blue transition-all">
+              View Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-darknavy hover:bg-navycard text-white border border-electric-cyan/35 hover:border-electric-cyan font-medium transition-all">
+              <svg class="w-4 h-4 text-electric-cyan" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/md-shihab-rayhan-5424043a8/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-darknavy hover:bg-navycard text-white border border-electric-cyan/35 hover:border-electric-cyan font-medium transition-all">
+              <svg class="w-4 h-4 text-electric-cyan" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+
+          <!-- Interactive Python Profile Terminal Card -->
+          <div class="pt-2">
+            <div class="rounded-2xl bg-darknavy border border-electric-cyan/30 shadow-2xl overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-2.5 bg-navycard border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                  <span class="ml-2 font-mono text-xs text-slate-400">profile.py</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="copy-python-btn" type="button" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-darknavy hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors">
+                    Copy
+                  </button>
+                  <button id="run-python-btn" type="button" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-electric-cyan/20 hover:bg-electric-cyan/35 text-electric-cyan border border-electric-cyan/35 transition-colors">
+                    &#9654; Run
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                <pre id="python-code-block" class="text-slate-300"><code><span class="text-purple-400">developer</span> <span class="text-electric-cyan">=</span> {
+    <span class="text-emerald-400">"name"</span>: <span class="text-amber-300">"Md Shihab Rayhan"</span>,
+    <span class="text-emerald-400">"location"</span>: <span class="text-amber-300">"Kurigram"</span>,
+    <span class="text-emerald-400">"university"</span>: <span class="text-amber-300">"Daffodil International University"</span>,
+    <span class="text-emerald-400">"cgpa"</span>: <span class="text-electric-cyan">3.15</span>,
+    <span class="text-emerald-400">"focus"</span>: <span class="text-amber-300">"Backend Engineering"</span>
+}</code></pre>
+
+                <div id="python-output-box" class="hidden mt-3.5 pt-3 border-t border-slate-800 text-xs">
+                  <div class="text-slate-400 mb-1"><span class="text-electric-cyan">$</span> python profile.py</div>
+                  <div class="text-emerald-400">
+                    &gt; [200 OK] Md Shihab Rayhan — Ready for Backend Internships &amp; Software Roles!<span class="cursor-blink inline-block w-2 h-3.5 bg-electric-cyan ml-1 align-middle"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Profile Photo Frame -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 p-1 rounded-3xl overflow-hidden shadow-glow-cyan">
+            <div class="photo-ring-glow absolute -inset-12 z-0"></div>
+
+            <div class="relative w-full h-full rounded-[20px] bg-darknavy overflow-hidden flex items-center justify-center z-10 border border-slate-800">
+              <!-- Profile Image Tag -->
+              <img
+                src="./image/6118574319731414190.jpg"
+                alt="Md Shihab Rayhan"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; document.getElementById('sr-fallback').classList.remove('hidden');"
+              />
+
+              <!-- Fallback Badge if Image File/URL is Not Found -->
+              <div id="sr-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-darknavy via-navycard to-deepblack">
+                <div class="w-28 h-28 rounded-2xl bg-deepblack/80 border-2 border-electric-cyan/60 shadow-glow-blue flex items-center justify-center">
+                  <span class="font-mono text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-electric-cyan to-blue-400">SR</span>
+                </div>
+                <span class="font-mono text-xs text-electric-cyan uppercase tracking-widest mt-4">Md Shihab Rayhan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT SECTION ==================== -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 reveal">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-electric-cyan">01 // About</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">About Me</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            I am <span class="text-white font-semibold">Md Shihab Rayhan</span> from <span class="text-electric-cyan font-medium">Kurigram</span>, studying Software Engineering at <span class="text-electric-cyan font-medium">Daffodil International University</span> with a CGPA of <span class="text-white font-semibold">3.15</span>. I am passionate about software development, especially <span class="text-white font-semibold">Backend Engineering</span>—building APIs, managing databases, and developing useful web applications.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-mono text-xs text-electric-cyan uppercase">Education</span>
+            <p class="text-lg font-bold text-white mt-1.5">DIU Software Engineering</p>
+            <p class="text-xs text-slate-400 mt-1">Daffodil International University</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-mono text-xs text-electric-cyan uppercase">Academic Standing</span>
+            <p class="text-2xl font-extrabold text-white font-mono mt-1.5">3.15 CGPA</p>
+            <p class="text-xs text-slate-400 mt-1">B.Sc. in Software Engineering</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-mono text-xs text-electric-cyan uppercase">Specialization</span>
+            <p class="text-lg font-bold text-white mt-1.5">Backend Focus</p>
+            <p class="text-xs text-slate-400 mt-1">APIs, Auth &amp; Relational DBs</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-mono text-xs text-electric-cyan uppercase">Location</span>
+            <p class="text-lg font-bold text-white mt-1.5">Kurigram, Bangladesh</p>
+            <p class="text-xs text-slate-400 mt-1">Open to Remote &amp; On-site</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS SECTION ==================== -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-electric-cyan">02 // Technical Skills</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Skills &amp; Tech Stack</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills">
+          <button type="button" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold bg-electric-cyan text-deepblack shadow-glow-blue transition-all" data-filter="all">All</button>
+          <button type="button" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-darknavy text-slate-300 hover:text-white border border-slate-800 transition-all" data-filter="backend-apis">Backend &amp; APIs</button>
+          <button type="button" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-darknavy text-slate-300 hover:text-white border border-slate-800 transition-all" data-filter="database-tools">Database &amp; Tools</button>
+          <button type="button" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-darknavy text-slate-300 hover:text-white border border-slate-800 transition-all" data-filter="frontend">Frontend</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="skill-card glass-card rounded-2xl p-6" data-category="backend-apis">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="p-2.5 rounded-xl bg-electric-cyan/15 text-electric-cyan">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Backend &amp; APIs</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">Django</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">Django REST Framework</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">API Development</span>
+          </div>
+        </div>
+
+        <div class="skill-card glass-card rounded-2xl p-6" data-category="database-tools">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="p-2.5 rounded-xl bg-electric-cyan/15 text-electric-cyan">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Database &amp; Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">PostgreSQL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">Database Management</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-card glass-card rounded-2xl p-6" data-category="frontend">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="p-2.5 rounded-xl bg-electric-cyan/15 text-electric-cyan">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Frontend</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">Next.js</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">HTML</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">CSS</span>
+            <span class="px-3 py-1.5 rounded-lg bg-deepblack border border-electric-cyan/30 text-xs sm:text-sm font-mono text-slate-200">JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FEATURED PROJECTS SECTION ==================== -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-electric-cyan">03 // Selected Work</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Featured Projects</h2>
+        </div>
+        <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-electric-cyan hover:underline">
+          Explore GitHub &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project 1: E-commerce System -->
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-electric-cyan/15 border border-electric-cyan/35 text-electric-cyan font-mono text-xs mb-4">
+              Lead Backend Engineer
+            </span>
+            <h3 class="text-xl font-bold text-white mb-2">E-commerce System</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Developing APIs, database management, and user authentication for a scalable e-commerce platform.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">Python</span>
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">Django</span>
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">DRF</span>
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800">
+            <button type="button" data-project="ecommerce" class="open-project-modal flex-1 px-3.5 py-2.5 rounded-xl bg-electric-cyan/15 hover:bg-electric-cyan/30 border border-electric-cyan/35 text-electric-cyan text-xs font-mono font-semibold transition-colors">
+              View Details
+            </button>
+            <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-deepblack hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+              GitHub &#8599;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: Foodlink API -->
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-electric-cyan/15 border border-electric-cyan/35 text-electric-cyan font-mono text-xs mb-4">
+              API Developer
+            </span>
+            <h3 class="text-xl font-bold text-white mb-2">Foodlink API</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              API development for a food-related application with clean REST endpoints and structured data serialization.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">Python</span>
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">Django REST Framework</span>
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">REST API</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800">
+            <button type="button" data-project="foodlink" class="open-project-modal flex-1 px-3.5 py-2.5 rounded-xl bg-electric-cyan/15 hover:bg-electric-cyan/30 border border-electric-cyan/35 text-electric-cyan text-xs font-mono font-semibold transition-colors">
+              View Details
+            </button>
+            <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-deepblack hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+              GitHub &#8599;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: Personal Portfolio Website -->
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-electric-cyan/15 border border-electric-cyan/35 text-electric-cyan font-mono text-xs mb-4">
+              Web Developer
+            </span>
+            <h3 class="text-xl font-bold text-white mb-2">Personal Portfolio Website</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              Personal portfolio built using HTML, CSS, and JavaScript to showcase skills and projects.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">HTML</span>
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">CSS</span>
+              <span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">JavaScript</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 pt-4 border-t border-slate-800">
+            <button type="button" data-project="portfolio" class="open-project-modal flex-1 px-3.5 py-2.5 rounded-xl bg-electric-cyan/15 hover:bg-electric-cyan/30 border border-electric-cyan/35 text-electric-cyan text-xs font-mono font-semibold transition-colors">
+              View Details
+            </button>
+            <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-deepblack hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono transition-colors">
+              GitHub &#8599;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT SECTION ==================== -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 reveal">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-electric-cyan">04 // Contact</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Get In Touch</h2>
+        <p class="text-slate-400 mt-2 max-w-2xl">
+          Available for Backend Developer internships, junior software engineering roles, and collaborative projects.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Email -->
+        <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="p-3 rounded-xl bg-electric-cyan/15 text-electric-cyan shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-xs text-slate-400 uppercase block">Email</span>
+              <a href="mailto:Mnajat98@gmail.com" class="text-white font-semibold hover:text-electric-cyan transition-colors truncate block">
+                Mnajat98@gmail.com
+              </a>
+            </div>
+          </div>
+          <button type="button" data-copy="Mnajat98@gmail.com" class="copy-contact-btn shrink-0 px-3 py-1.5 rounded-lg bg-deepblack hover:bg-slate-800 border border-slate-700 font-mono text-xs text-slate-300 transition-colors">
+            Copy
+          </button>
+        </div>
+
+        <!-- Phone -->
+        <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="p-3 rounded-xl bg-electric-cyan/15 text-electric-cyan shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-xs text-slate-400 uppercase block">Phone</span>
+              <a href="tel:01750819292" class="text-white font-semibold font-mono hover:text-electric-cyan transition-colors truncate block">
+                01750819292
+              </a>
+            </div>
+          </div>
+          <button type="button" data-copy="01750819292" class="copy-contact-btn shrink-0 px-3 py-1.5 rounded-lg bg-deepblack hover:bg-slate-800 border border-slate-700 font-mono text-xs text-slate-300 transition-colors">
+            Copy
+          </button>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="p-3 rounded-xl bg-electric-cyan/15 text-electric-cyan shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-xs text-slate-400 uppercase block">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/md-shihab-rayhan-5424043a8/" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-electric-cyan transition-colors truncate block">
+                Md Shihab Rayhan
+              </a>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/md-shihab-rayhan-5424043a8/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-electric-cyan/15 hover:bg-electric-cyan/30 border border-electric-cyan/35 font-mono text-xs text-electric-cyan transition-colors">
+            Open &#8599;
+          </a>
+        </div>
+
+        <!-- GitHub -->
+        <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="p-3 rounded-xl bg-electric-cyan/15 text-electric-cyan shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="font-mono text-xs text-slate-400 uppercase block">GitHub</span>
+              <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="text-white font-semibold font-mono hover:text-electric-cyan transition-colors truncate block">
+                github.com/mnajat98
+              </a>
+            </div>
+          </div>
+          <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-electric-cyan/15 hover:bg-electric-cyan/30 border border-electric-cyan/35 font-mono text-xs text-electric-cyan transition-colors">
+            Open &#8599;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-deepblack/90 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <p class="font-mono">&copy; 2026 <span class="text-white font-semibold">Md Shihab Rayhan</span>. Built with Python-powered mindset.</p>
+      <a href="#top" class="font-mono text-electric-cyan hover:underline">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-deepblack/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-card max-w-lg w-full rounded-2xl p-6 sm:p-7 border border-electric-cyan/40 shadow-2xl relative">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modal-role" class="inline-block px-2.5 py-1 rounded-md bg-electric-cyan/15 border border-electric-cyan/35 text-electric-cyan font-mono text-xs mb-2"></span>
+          <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="p-2 rounded-lg bg-deepblack hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
+
+      <div class="mb-5">
+        <h4 class="font-mono text-xs text-electric-cyan uppercase tracking-wider mb-2.5">Key Responsibilities &amp; Highlights</h4>
+        <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300 list-disc list-inside"></ul>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6" id="modal-tech"></div>
+
+      <div class="flex justify-end gap-3 pt-4 border-t border-slate-800">
+        <a href="https://github.com/mnajat98" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-electric-cyan hover:bg-sky-400 text-deepblack font-mono text-xs font-bold transition-colors">
+          View on GitHub &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Interactive Python Profile Terminal
+    const copyPythonBtn = document.getElementById('copy-python-btn');
+    const runPythonBtn = document.getElementById('run-python-btn');
+    const pythonOutputBox = document.getElementById('python-output-box');
+
+    const rawPythonCode = `developer = {
+    "name": "Md Shihab Rayhan",
+    "location": "Kurigram",
+    "university": "Daffodil International University",
+    "cgpa": 3.15,
+    "focus": "Backend Engineering"
+}`;
+
+    copyPythonBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(rawPythonCode);
+        copyPythonBtn.textContent = 'Copied!';
+        setTimeout(() => { copyPythonBtn.textContent = 'Copy'; }, 1800);
+      } catch (err) {
+        copyPythonBtn.textContent = 'Copied';
+      }
+    });
+
+    runPythonBtn.addEventListener('click', () => {
+      pythonOutputBox.classList.toggle('hidden');
+    });
+
+    // 3. Skill Filter Tabs
+    const filterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-electric-cyan', 'text-deepblack', 'font-semibold', 'shadow-glow-blue');
+          b.classList.add('bg-darknavy', 'text-slate-300', 'font-medium', 'border', 'border-slate-800');
+        });
+        btn.classList.add('bg-electric-cyan', 'text-deepblack', 'font-semibold', 'shadow-glow-blue');
+        btn.classList.remove('bg-darknavy', 'text-slate-300', 'font-medium', 'border', 'border-slate-800');
+
+        skillCards.forEach((card) => {
+          if (selected === 'all' || card.getAttribute('data-category') === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Project Details Modal
+    const projectData = {
+      ecommerce: {
+        role: 'Lead Backend Engineer',
+        title: 'E-commerce System',
+        desc: 'Architected the backend foundation for an e-commerce platform, focusing on secure authentication, clean API endpoints, and reliable relational data storage.',
+        highlights: [
+          'Designed and implemented RESTful APIs for products, carts, and orders.',
+          'Structured normalized PostgreSQL database schemas for transactional integrity.',
+          'Built token-based user registration, login, and role-based access control.'
+        ],
+        tech: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL']
+      },
+      foodlink: {
+        role: 'API Developer',
+        title: 'Foodlink API',
+        desc: 'Developed backend API services for a food-related application to streamline menu listings, order workflows, and client data delivery.',
+        highlights: [
+          'Built modular REST endpoints with Django REST Framework serializers and viewsets.',
+          'Implemented request validation, filtering, and clean JSON error responses.',
+          'Tested and documented API endpoints for seamless frontend integration.'
+        ],
+        tech: ['Python', 'Django REST Framework', 'REST API', 'Git']
+      },
+      portfolio: {
+        role: 'Web Developer',
+        title: 'Personal Portfolio Website',
+        desc: 'Designed and built a responsive developer portfolio website to present software engineering projects, backend skills, and contact details.',
+        highlights: [
+          'Crafted a dark, modern developer UI with responsive grid layouts.',
+          'Added interactive skill filtering, code preview, and quick contact actions.',
+          'Optimized page structure for fast loading across desktop and mobile devices.'
+        ],
+        tech: ['HTML', 'CSS', 'JavaScript']
+      }
+    };
+
+    const projectModal = document.getElementById('project-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    document.querySelectorAll('.open-project-modal').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-project');
+        const data = projectData[key];
+        if (!data) return;
+
+        document.getElementById('modal-role').textContent = data.role;
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-desc').textContent = data.desc;
+
+        const highlightsEl = document.getElementById('modal-highlights');
+        highlightsEl.innerHTML = data.highlights.map((item) => `<li>${item}</li>`).join('');
+
+        const techEl = document.getElementById('modal-tech');
+        techEl.innerHTML = data.tech
+          .map((t) => `<span class="px-2.5 py-1 rounded bg-deepblack border border-slate-800 text-xs font-mono text-slate-300">${t}</span>`)
+          .join('');
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      });
+    });
+
+    function closeModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) closeModal();
+    });
+
+    // 5. One-Click Contact Copy Buttons
+    document.querySelectorAll('.copy-contact-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('text-electric-cyan', 'border-electric-cyan/50');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('text-electric-cyan', 'border-electric-cyan/50');
+          }, 1800);
+        } catch (err) {
+          btn.textContent = 'Copied';
+        }
+      });
+    });
+
+    // 6. Scroll Reveal Animation
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
